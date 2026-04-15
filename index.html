@@ -6,7 +6,7 @@
     <title>To-Do List</title>
 
     <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> //For ready made style 
 </head>
 
 <body class="bg-light p-4">
@@ -16,7 +16,7 @@
 
         <!-- Header -->
         <div class="card-header bg-dark text-warning text-center">
-            <h2 class="mb-0">DAILY PLANNER</h2>
+            <h2 class="mb-0">DAILY PLANNER</h2>//Dispace app title
         </div>
 
         <!-- Input Section -->
@@ -24,18 +24,18 @@
             <div class="row g-2">
                 <div class="col-6">
                     <input type="text" id="taskInput" class="form-control" placeholder="New Task...">
-                </div>
+                </div>// Where user types task
                 <div class="col-4">
                     <input type="time" id="timeInput" class="form-control">
-                </div>
+                </div> // User selects time 
                 <div class="col-2">
                     <button onclick="addTask()" class="btn btn-warning w-100">+</button>
-                </div>
+                </div>// Triggers addTask ()function
             </div>
-        </div>
+        </div> 
 
         <!-- Task List -->
-        <div id="todoList" class="list-group list-group-flush">
+        <div id="todoList" class="list-group list-group-flush"> // Where  all tasks will be displayed dinamically
 
             <div class="list-group-item d-flex justify-content-between align-items-center">
                 <div>
@@ -53,18 +53,18 @@
 <script>
 function addTask() {
     const taskVal = document.getElementById('taskInput').value;
-    const timeVal = document.getElementById('timeInput').value;
+    const timeVal = document.getElementById('timeInput').value; // Reads the values entered by the user 
 
     if (taskVal === '') {
-        alert("Please enter a task!");
-        return;
+        alert("Please enter a task!"); 
+        return;                                    // Prevents adding empty tasks 
     }
 
     const list = document.getElementById('todoList');
     const newItem = document.createElement('div');
-    newItem.className = 'list-group-item d-flex justify-content-between align-items-center';
+    newItem.className = 'list-group-item d-flex justify-content-between align-items-center'; // Creates new task flow 
 
-    const displayTime = timeVal ? timeVal : "Anytime";
+    const displayTime = timeVal ? timeVal: "Anytime"; // Handles time display 
 
     newItem.innerHTML = `
         <div>
@@ -74,21 +74,21 @@ function addTask() {
         <span class="badge bg-secondary">${displayTime}</span>
     `;
 
-    list.appendChild(newItem);
+    list.appendChild(newItem); // Inserts new task into the DOM
 
     document.getElementById('taskInput').value = '';
-    document.getElementById('timeInput').value = '';
+    document.getElementById('timeInput').value = ''; //Resets fields after adding 
 }
 
 function toggleTask(checkbox) {
-    const text = checkbox.nextElementSibling;
+    const text = checkbox.nextElementSibling; 
 
-    if (checkbox.checked) {
-        text.style.textDecoration = "line-through";
-        text.style.color = "gray";
+    if (checkbox.checked) {                               //Runs when the checkbox is clicked
+        text.style.textDecoration = "line-through";    //Adds strike-through effect
+        text.style.color = "gray";                     //changes text color
     } else {
-        text.style.textDecoration = "none";
-        text.style.color = "black";
+        text.style.textDecoration = "none"; 
+        text.style.color = "black";                    //Restore original appearance
     }
 }
 </script>
