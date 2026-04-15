@@ -49,3 +49,13 @@
 
     </div>
 </div>
+
+<script>
+function addTask() {
+    const taskVal = document.getElementById('taskInput').value;
+    const timeVal = document.getElementById('timeInput').value;
+
+    if (taskVal === '') {
+        alert("Please enter a task!");
+        return;
+    }
