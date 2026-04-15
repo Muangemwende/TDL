@@ -66,4 +66,12 @@ function addTask() {
 
     const displayTime = timeVal ? timeVal : "Anytime";
 
+    newItem.innerHTML = `
+        <div>
+            <input type="checkbox" class="form-check-input me-2" onchange="toggleTask(this)">
+            <span>${taskVal}</span>
+        </div>
+        <span class="badge bg-secondary">${displayTime}</span>
+    `;
+
     
