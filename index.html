@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To-Do List</title>
 
-    //Bootstrap CSS
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
@@ -14,12 +14,12 @@
 <div class="container">
     <div class="card shadow mx-auto" style="max-width: 550px;">
 
-        //Header
+        <!-- Header -->
         <div class="card-header bg-dark text-warning text-center">
             <h2 class="mb-0">DAILY PLANNER</h2>
         </div>
 
-        //Input Section
+        <!-- Input Section -->
         <div class="p-3 border-bottom">
             <div class="row g-2">
                 <div class="col-6">
@@ -34,7 +34,7 @@
             </div>
         </div>
 
-        //Task List
+        <!-- Task List -->
         <div id="todoList" class="list-group list-group-flush">
 
             <div class="list-group-item d-flex justify-content-between align-items-center">
@@ -49,49 +49,3 @@
 
     </div>
 </div>
-
-<script>
-function addTask() {
-    const taskVal = document.getElementById('taskInput').value;
-    const timeVal = document.getElementById('timeInput').value;
-
-    if (taskVal === '') {
-        alert("Please enter a task!");
-        return;
-    }
-
-    const list = document.getElementById('todoList');
-    const newItem = document.createElement('div');
-    newItem.className = 'list-group-item d-flex justify-content-between align-items-center';
-
-    const displayTime = timeVal ? timeVal : "Anytime";
-
-    newItem.innerHTML = `
-        <div>
-            <input type="checkbox" class="form-check-input me-2" onchange="toggleTask(this)">
-            <span>${taskVal}</span>
-        </div>
-        <span class="badge bg-secondary">${displayTime}</span>
-    `;
-
-    list.appendChild(newItem);
-
-    document.getElementById('taskInput').value = '';
-    document.getElementById('timeInput').value = '';
-}
-
-function toggleTask(checkbox) {
-    const text = checkbox.nextElementSibling;
-
-    if (checkbox.checked) {
-        text.style.textDecoration = "line-through";
-        text.style.color = "gray";
-    } else {
-        text.style.textDecoration = "none";
-        text.style.color = "black";
-    }
-}
-</script>
-
-</body>
-</html>
